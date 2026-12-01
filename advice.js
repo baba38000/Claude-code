@@ -75,7 +75,7 @@
     if (!v.brand && !v.model) return out;
     const u = usage(state);
     const add = (o) => out.push(o);
-    const isDieselFap = v.fuel === 'diesel';
+    const isDieselFap = v.fuel === 'diesel' && v.fap !== 'supprime';
 
     // ---------- 1. Consommation ----------
     const fs = C.fuelStats(state);
@@ -97,6 +97,7 @@
           if (isDieselFap) tips.push('Trajets courts + FAP = régénérations interrompues qui font surconsommer. Fais 20–30 min de voie rapide tous les 10–15 jours.');
         }
         tips.push('Clim en permanence, coffre de toit, porte-vélos, poids inutile dans le coffre : chacun coûte 0,3 à 1 L/100 km.');
+        if (v.remap) tips.push(`Moteur reprogrammé (${v.remap}) : le couple supplémentaire pousse à accélérer plus fort, et une cartographie mal réglée peut surconsommer. Compare avec ta conso d'avant la reprog si tu la connais.`);
         if (ratio >= 1.5) tips.push('Écart très important : au-delà de la conduite, fais vérifier un frein qui frotte (jante plus chaude que les autres après un trajet), le filtre à air, un injecteur ou un FAP colmaté (valise).');
         add({ id: 'conso-high', level: ratio >= 1.5 ? 'bad' : 'warn',
           title: `Consommation élevée : ${f1(fs.conso)} L/100 km`,

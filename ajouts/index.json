@@ -29,6 +29,16 @@
    "file": "ajouts/fap-2026-09-preventif.json",
    "title": "FAP : nettoyage préventif en septembre 2026",
    "description": "Note le nettoyage préventif du FAP fait par le vendeur dans le journal et la doc technique. Corrige l'info précédente si tu l'avais ajoutée (le point « FAP à surveiller » est retiré)."
+  },
+  {
+   "id": "modifs-moteur",
+   "match": [
+    "renault",
+    "vel"
+   ],
+   "file": "ajouts/modifs-moteur.json",
+   "title": "Moteur : FAP supprimé, EGR shuntée, reprog Stage 1 (210 ch / 430 N·m)",
+   "description": "Met à jour la fiche véhicule et la doc technique et adapte le plan d'entretien : plus de régénération FAP, ajout des contrôles embrayage/volant bimasse et turbo/admission. Ajoute aussi un point « assurance et conformité »."
   }
  ]
 }

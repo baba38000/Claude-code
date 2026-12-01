@@ -617,6 +617,7 @@
     const days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
     return `<h2>Véhicule</h2><div class="card">
       ${v ? `<p><b>${esc(carName())}</b> ${v.plate ? '· ' + esc(v.plate) : ''}</p>
+        ${v.fap === 'supprime' || v.egr === 'shuntee' || v.remap ? `<p class="small"><span class="tag">Modifié</span> ${esc([v.remap, v.fap === 'supprime' ? 'FAP supprimé' : '', v.egr === 'shuntee' ? 'EGR shuntée' : ''].filter(Boolean).join(' · '))}</p>` : ''}
         <p class="small muted">${esc([v.year, v.engine, v.fuel, v.gearbox === 'auto' ? 'boîte auto' : 'boîte manuelle', v.timing === 'courroie' ? 'distribution par courroie' : v.timing === 'chaine' ? 'distribution par chaîne' : ''].filter(Boolean).join(' · '))}</p>
         <p class="small muted">Achetée le ${fdate(v.purchaseDate)} à ${km(num(v.purchaseKm))}</p>` : '<p>Aucun véhicule.</p>'}
       <div class="btns"><button class="btn primary" data-action="setup">${v ? '✏️ Modifier la fiche véhicule' : '🚗 Configurer'}</button></div></div>
@@ -721,6 +722,9 @@
         <div class="grid2">${inp('vin', 'N° VIN (case E carte grise)')}${inp('engineCode', 'Code moteur')}</div>
         <div class="grid2">${inp('oilSpec', 'Huile moteur (norme, capacité)', 'text', 'placeholder="ex : 5W30 PSA B71 2290 — 4,25 L"')}${inp('tireSize', 'Dimension pneus', 'text', 'placeholder="ex : 205/55 R16 91V"')}</div>
         <div class="grid2">${inp('tirePressure', 'Pression pneus AV/AR', 'text', 'placeholder="ex : 2,3 / 2,1 bar"')}${inp('battery', 'Batterie 12 V', 'text', 'placeholder="ex : 70 Ah 680 A"')}</div>
+        <div class="grid2"><div><label>Filtre à particules</label>${sel('fap', { origine: 'D\'origine / présent', supprime: 'Supprimé', na: 'Sans FAP' }, v.fap || 'origine')}</div>
+          <div><label>Vanne EGR</label>${sel('egr', { active: 'Active', shuntee: 'Shuntée / désactivée', na: 'Sans EGR' }, v.egr || 'active')}</div></div>
+        ${inp('remap', 'Reprogrammation moteur', 'text', 'placeholder="ex : Stage 1 — 210 ch / 430 N·m"')}
       </details>
       <label>Notes / infos connues (historique, défauts signalés, garanties, ce que t'a dit le vendeur…)</label>
       <textarea name="notes" rows="5">${esc(v.notes || '')}</textarea>`,
@@ -994,7 +998,7 @@
     caches.open('carnet-auto-state').then((c) => c.put('./__summary', new Response(JSON.stringify({ car: carName(), msgs, date: todayISO() }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
   }
 
-  const APP_VERSION = '1.7 (vidange 15 000 km)';
+  const APP_VERSION = '1.8 (modifications moteur)';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })

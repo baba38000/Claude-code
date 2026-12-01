@@ -507,6 +507,7 @@
       const it = state.plan.find((p) => p.id === pid);
       if (it) { Object.assign(it, upd); n++; }
     }
+    if (add.vehicleSet && state.vehicle) Object.assign(state.vehicle, add.vehicleSet);
     if (add.vehicle && state.vehicle) {
       for (const [k, v] of Object.entries(add.vehicle)) if (state.vehicle[k] == null || state.vehicle[k] === '') state.vehicle[k] = v;
     }

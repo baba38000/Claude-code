@@ -160,3 +160,18 @@ test('ajout FAP préventif : corrige l\'ajout précédent', () => {
   C.mergeData(s2, add);
   assert.strictEqual(s2.logs.filter((l) => l.id === 'l-fap-2026-09').length, 1);
 });
+
+test('ajout modifs moteur : FAP supprimé, plan adapté, conseils FAP coupés', () => {
+  const A = require('../advice.js');
+  const s = JSON.parse(JSON.stringify(require('../demarrage-vel-satis.json').state));
+  s.vehicle.purchaseDate = '2026-01-01'; s.vehicle.purchaseKm = 195000;
+  s.readings = [{ id: 'r', date: '2026-03-31', km: 196200 }];
+  assert.ok(A.compute(s, C.parseDate('2026-04-01')).some((a) => a.id === 'fap-city'));
+  C.mergeData(s, require('../ajouts/modifs-moteur.json').add);
+  assert.strictEqual(s.vehicle.fap, 'supprime');
+  assert.strictEqual(s.plan.find((i) => i.id === 'fap').enabled, false);
+  assert.ok(s.plan.some((i) => i.id === 'embrayage-check'));
+  assert.match(s.tech.find((r) => r.label === 'Moteur').value, /210 ch/);
+  assert.strictEqual(s.tech.filter((r) => r.label === 'Moteur').length, 1);
+  assert.ok(!A.compute(s, C.parseDate('2026-04-01')).some((a) => a.id === 'fap-city'));
+});
