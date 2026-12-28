@@ -1,0 +1,30 @@
+{
+ "titre": "02",
+ "bandeau": "Cas reconstitué, images et voix IA",
+ "regle": "En visite, pose des questions. Garde tes coups de cœur pour le trottoir.",
+ "couverture": {"set":"kitchen","cam":"c","o":{},"l1":"UNE PHRASE","l1plain":1,"l2":"25 000 €","sub":"de trop, perdus en cuisine"},
+ "lignes": [
+  {"dit":"Ils ont payé 25 000 euros de trop.","pause":0.15,"plans":[{"set":"building","cam":"w","o":{"lit":[32]},"big":"25 000 € DE TROP","red":1}]},
+  {"dit":"À cause d'une phrase, prononcée dans la cuisine.","pause":0.35,"plans":[{"set":"kitchen","cam":"c","o":{"say":"« … »","red":1}}]},
+  {"dit":"Le vendeur était prêt à céder.","pause":0.15,"plans":[{"set":"offer","cam":"s","o":{"price":"295 000 €","solo":1}}]},
+  {"dit":"Mais il a tout entendu.","pause":0.4,"plans":[{"set":"kitchen","cam":"s","o":{"lean":1}}]},
+  {"dit":"C'est leur douzième visite. L'appartement est affiché 320 000.","pause":0.2,"plans":[{"set":"calendar","cam":"l","o":{"from":["VISITE","11"],"to":["VISITE","12"],"at":0.05}},{"set":"building","cam":"t","o":{"tag":"320 000 €"}}]},
+  {"dit":"Il y a la lumière, le parquet, le balcon.","pause":0.15,"plans":[{"set":"kitchen","cam":"w","o":{}}]},
+  {"dit":"Elle se tourne vers lui, et elle le dit tout haut.","pause":0.2,"plans":[{"set":"kitchen","cam":"c","o":{"turn":1}}]},
+  {"dit":"N'importe qui l'aurait fait.","pause":0.4,"plans":[{"set":"kitchen","cam":"k","o":{"say":"« … »"}}]},
+  {"dit":"Le vendeur sourit.","pause":0.4,"plans":[{"set":"kitchen","cam":"s","o":{"lean":1}}]},
+  {"dit":"Et il se tait.","pause":0.8,"plans":[{"set":"kitchen","cam":"s","o":{},"hush":1}]},
+  {"dit":"Le lendemain, ils proposent 295 000.","pause":0.2,"plans":[{"set":"offer","cam":"w","o":{"price":"295 000 €"}}]},
+  {"dit":"C'est exactement ce que le vendeur comptait accepter.","pause":0.15,"plans":[{"set":"offer","cam":"s","o":{"price":"295 000 €","solo":1}}]},
+  {"dit":"Il déménage dans deux mois.","pause":0.3,"plans":[{"set":"calendar","cam":"w","o":{"from":["DÉPART","J-61"],"to":["DÉPART","J-60"],"s":300}}]},
+  {"dit":"L'affaire est faite.","pause":0.35,"plans":[{"set":"building","cam":"n","o":{}}]},
+  {"dit":"Enfin, presque.","pause":0.5,"plans":[{"set":"building","cam":"l","o":{"lit":[]}}]},
+  {"dit":"Parce qu'il repense à la cuisine. Et il refuse.","pause":0.25,"plans":[{"set":"kitchen","cam":"w","o":{"lean":1}}]},
+  {"dit":"Ce sera 320 000, pas un euro de moins.","pause":0.2,"plans":[{"set":"offer","cam":"w","o":{"price":"295 000 €","strike":1,"no":1}},{"set":"building","cam":"t","o":{"tag":"320 000 €","tagRed":1},"big":"+ 25 000 €","red":1}]},
+  {"dit":"La phrase, c'était : on arrête de chercher, c'est celui-là.","pause":0.3,"plans":[{"set":"kitchen","cam":"c","o":{"say":"« C’est celui-là »","w":2.1,"red":1}}]},
+  {"dit":"Il savait qu'ils ne partiraient pas.","pause":0.5,"plans":[{"set":"kitchen","cam":"s","o":{"lean":1}}]},
+  {"dit":"Pendant une visite, pose des questions. Et garde tes coups de cœur pour le trottoir.","pause":0.6,"plans":[{"set":"kitchen","cam":"k","o":{},"rule":1},{"set":"building","cam":"l","o":{"people":1},"rule":1}]},
+  {"dit":"Au prochain épisode, un couple achète au bon prix.","pause":0.15,"plans":[{"set":"building","cam":"w","o":{"tag":"VENDU"}}]},
+  {"dit":"Trois mois après, il reçoit la facture.","pause":0.6,"plans":[{"set":"envelope","cam":"w","o":{}}]}
+ ]
+}

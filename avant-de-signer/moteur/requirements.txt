@@ -1,0 +1,7 @@
+espeakng-loader==0.2.4
+numpy==2.5.5
+onnxruntime==1.32.0
+phonemizer-fork==3.3.2
+sherpa-onnx-core==2.0.4
+sherpa-onnx==2.0.4
+soundfile==0.14.0

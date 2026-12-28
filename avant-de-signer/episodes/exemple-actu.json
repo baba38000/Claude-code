@@ -1,0 +1,11 @@
+{
+ "titre": "TEST",
+ "bandeau": "Images et voix IA",
+ "regle": "Compare toujours le prix affiché au prix réellement signé.",
+ "couverture": {"set":"barres","cam":"w","o":{"valeurs":[{"v":300,"t":"300","l":"affiché"},{"v":282,"t":"282","l":"signé","hot":1}]},"l1":"AFFICHÉ","l1plain":1,"l2":"PAS SIGNÉ","sub":"l'écart que personne ne montre"},
+ "lignes": [
+  {"dit":"Le prix d'une annonce n'est pas un prix de vente.","pause":0.3,"plans":[{"set":"barres","cam":"w","o":{"valeurs":[{"v":300,"t":"300","l":"affiché"},{"v":282,"t":"282","l":"signé","hot":1}]}}]},
+  {"dit":"C'est une demande.","pause":0.7,"plans":[{"set":"listing","cam":"p","o":{"price":"300 000 €"},"hush":1}]},
+  {"dit":"Avant de négocier, compare avec les prix signés dans la rue.","pause":0.5,"plans":[{"set":"docs","cam":"d","o":{"line":["Prix affiché : 300 000 €","Prix signé : 282 000 €"],"hot":1,"n":6},"rule":1}]}
+ ]
+}

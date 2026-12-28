@@ -1,0 +1,29 @@
+{
+ "titre": "01",
+ "bandeau": "Cas reconstitué, images et voix IA",
+ "regle": "Un prix trop haut ne donne pas de marge. Il fabrique un historique.",
+ "couverture": {"set":"building","cam":"w","o":{"lit":[32],"city":0},"l1":"300 000 €","l2":"282 000 €","sub":"11 mois pour perdre 18 000 €"},
+ "lignes": [
+  {"dit":"Ils ont refusé 300 000 euros pour leur appartement.","pause":0.12,"plans":[{"set":"building","cam":"w","o":{},"big":"300 000 €","strike":1}]},
+  {"dit":"Onze mois plus tard, ils ont signé à 282 000.","pause":0.35,"plans":[{"set":"calendar","cam":"w","o":{"from":["MOIS","1"],"to":["MOIS","11"],"at":0.05},"big":"282 000 €","red":1},{"set":"building","cam":"t","o":{"tag":"282 000 €","tagRed":1}}]},
+  {"dit":"Entre les deux, le bien n'a pas bougé.","pause":0.15,"plans":[{"set":"building","cam":"l","o":{}}]},
+  {"dit":"Une seule ligne de l'annonce les a trahis.","pause":0.4,"plans":[{"set":"listing","cam":"w","o":{"hide":1}}]},
+  {"dit":"Au départ, un voisin leur propose 300 000. Pile l'avis de valeur.","pause":0.2,"plans":[{"set":"offer","cam":"w","o":{"price":"300 000 €"}},{"set":"building","cam":"n","o":{"lit":[32]}}]},
+  {"dit":"Ils se disent que si ça vient aussi vite, ça vaut plus.","pause":0.2,"plans":[{"set":"offer","cam":"s","o":{"price":"300 000 €","no":1}}]},
+  {"dit":"Ils affichent 330 000.","pause":0.4,"plans":[{"set":"building","cam":"t","o":{"tag":"300 000 €","tag2":"330 000 €"}}]},
+  {"dit":"Et là, il arrive pire qu'un refus.","pause":0.5,"plans":[{"set":"building","cam":"h","o":{}}]},
+  {"dit":"Rien.","pause":0.8,"plans":[{"set":"building","cam":"w","o":{"lit":[]},"hush":1}]},
+  {"dit":"Les acheteurs qui plafonnent à 300 000 ne voient jamais l'annonce.","pause":0.15,"plans":[{"set":"filter","cam":"w","o":{}},{"set":"filter","cam":"w","o":{"off":1}}]},
+  {"dit":"Leur filtre s'arrête avant.","pause":0.15,"plans":[{"set":"filter","cam":"r","o":{"off":1}}]},
+  {"dit":"Les autres trouvent mieux au même prix.","pause":0.3,"plans":[{"set":"building","cam":"l","o":{"people":1,"tag":"330 000 €"}}]},
+  {"dit":"Alors ils baissent. Une fois, puis deux.","pause":0.15,"plans":[{"set":"building","cam":"t","o":{"tag":"330 000 €","tag2":"315 000 €"}}]},
+  {"dit":"Jusqu'à 299 000. Enfin le bon prix.","pause":0.35,"plans":[{"set":"building","cam":"t","o":{"tag":"315 000 €","tag2":"299 000 €"}}]},
+  {"dit":"Sauf que c'est trop tard.","pause":0.5,"plans":[{"set":"building","cam":"n","o":{"lit":[]}}]},
+  {"dit":"L'acheteur qui arrive ne regarde plus le prix. Il regarde la date.","pause":0.25,"plans":[{"set":"listing","cam":"p","o":{"price":"299 000 €","two":1}},{"set":"listing","cam":"d","o":{"price":"299 000 €","hot":1}}]},
+  {"dit":"Onze mois en ligne. Pour lui, quelque chose cloche.","pause":0.25,"plans":[{"set":"calendar","cam":"l","o":{"from":["MOIS","10"],"to":["MOIS","11"],"red":1,"at":0.05}}]},
+  {"dit":"Il propose 282 000, et ils signent.","pause":0.5,"plans":[{"set":"offer","cam":"w","o":{"price":"282 000 €","red":1}}]},
+  {"dit":"Un prix trop haut ne te donne pas de marge. Il te fabrique un historique.","pause":0.6,"plans":[{"set":"building","cam":"w","o":{"tag":"330 000 €","strike":1},"rule":1},{"set":"listing","cam":"d","o":{"price":"299 000 €","hot":1},"rule":1}]},
+  {"dit":"Au prochain épisode, un acheteur perd bien plus.","pause":0.15,"plans":[{"set":"door","cam":"w","o":{}}]},
+  {"dit":"En une phrase, prononcée pendant la visite.","pause":0.6,"plans":[{"set":"kitchen","cam":"w","o":{}}]}
+ ]
+}

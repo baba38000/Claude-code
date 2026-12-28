@@ -1,0 +1,29 @@
+{
+ "titre": "03",
+ "bandeau": "Cas reconstitué, images et voix IA",
+ "regle": "Ne cherche pas seulement ce qui est voté. Cherche ce qui est reporté.",
+ "couverture": {"set":"envelope","cam":"w","o":{},"l1":"BON PRIX ?","l2":"+ 14 000 €","l1plain":1,"sub":"la ligne qu’ils n’ont pas lue"},
+ "lignes": [
+  {"dit":"Ils ont acheté au bon prix.","pause":0.12,"plans":[{"set":"building","cam":"w","o":{"tag":"VENDU"}}]},
+  {"dit":"Trois mois plus tard, on leur réclame 14 000 euros.","pause":0.35,"plans":[{"set":"envelope","cam":"w","o":{"amount":"14 000 €"}}]},
+  {"dit":"Personne ne les a trompés.","pause":0.15,"plans":[{"set":"building","cam":"l","o":{"people":1}}]},
+  {"dit":"C'était écrit, dans un document qu'ils avaient reçu.","pause":0.4,"plans":[{"set":"docs","cam":"w","o":{}}]},
+  {"dit":"Avant de signer, on leur envoie le dossier de la copropriété. Deux cents pages.","pause":0.2,"plans":[{"set":"envelope","cam":"w","o":{}},{"set":"docs","cam":"s","o":{"n":84,"title":"DOSSIER DE COPROPRIÉTÉ","pg":"200 pages"}}]},
+  {"dit":"Ils vérifient les charges. Elles sont basses.","pause":0.15,"plans":[{"set":"docs","cam":"u","o":{"title":"CHARGES ANNUELLES","pg":"page 4"}}]},
+  {"dit":"Ils regardent l'appartement. Il est refait à neuf.","pause":0.2,"plans":[{"set":"heater","cam":"w","o":{"day":1}}]},
+  {"dit":"Alors ils signent.","pause":0.4,"plans":[{"set":"building","cam":"t","o":{"tag":"À VENDRE","tag2":"VENDU"}}]},
+  {"dit":"Trois mois passent.","pause":0.4,"plans":[{"set":"calendar","cam":"w","o":{"from":["MOIS","2"],"to":["MOIS","3"]}}]},
+  {"dit":"Puis une lettre arrive.","pause":0.8,"plans":[{"set":"envelope","cam":"w","o":{},"hush":1}]},
+  {"dit":"À l'ordre du jour de l'assemblée : refaire la toiture.","pause":0.25,"plans":[{"set":"roof","cam":"w","o":{}},{"set":"roof","cam":"c","o":{}}]},
+  {"dit":"Ils se rassurent. Le problème date d'avant la vente.","pause":0.15,"plans":[{"set":"building","cam":"n","o":{}}]},
+  {"dit":"Donc c'est au vendeur de payer.","pause":0.35,"plans":[{"set":"offer","cam":"s","o":{"price":"AU VENDEUR","solo":1}}]},
+  {"dit":"Sauf que non.","pause":0.5,"plans":[{"set":"building","cam":"l","o":{"lit":[]}}]},
+  {"dit":"Dans le dernier procès-verbal, page onze, il y avait une ligne.","pause":0.2,"plans":[{"set":"docs","cam":"s","o":{}},{"set":"docs","cam":"w","o":{"line":1}}]},
+  {"dit":"Toiture. Devis présenté. Vote reporté.","pause":0.35,"plans":[{"set":"docs","cam":"d","o":{"line":1,"hot":1}}]},
+  {"dit":"Le vote a lieu après la vente. Alors c'est pour eux.","pause":0.2,"plans":[{"set":"calendar","cam":"l","o":{"from":["VENTE","MARS"],"to":["VOTE","JUIN"],"red":1,"s":290}},{"set":"roof","cam":"c","o":{}}]},
+  {"dit":"14 000 euros.","pause":0.5,"plans":[{"set":"envelope","cam":"w","o":{"amount":"14 000 €"}}]},
+  {"dit":"Dans un procès-verbal, ne cherche pas seulement ce qui est voté. Cherche ce qui est reporté.","pause":0.6,"plans":[{"set":"docs","cam":"w","o":{"line":1},"rule":1},{"set":"docs","cam":"d","o":{"line":1,"hot":1},"rule":1}]},
+  {"dit":"Au prochain épisode, un logement change de classe en une nuit.","pause":0.15,"plans":[{"set":"scale","cam":"w","o":{"from":"F"}}]},
+  {"dit":"Et personne n'a touché aux murs.","pause":0.6,"plans":[{"set":"building","cam":"h","o":{}}]}
+ ]
+}
