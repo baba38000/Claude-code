@@ -2,13 +2,13 @@
 # produire.sh installer | apercu episode.json dossier | video episode.json dossier
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"; M="$ICI/moteur"
-export MODELES="${MODELES:-$HOME/.cache/avant-de-signer}" NODE_PATH="$(npm root -g)"
+export HF_HUB_DISABLE_XET=1 MODELES="${MODELES:-$HOME/.cache/avant-de-signer}" NODE_PATH="$(npm root -g)"
 PY="$MODELES/venv/bin/python"
 
 installer(){
   mkdir -p "$MODELES"; local U=https://github.com/k2-fsa/sherpa-onnx/releases/download P=() p
   [ -d "$M/node_modules/three" ] || { npm install --prefix "$M" --silent --no-package-lock & P+=($!); }
-  [ -f "$MODELES/venv/ok2" ] || { (python3 -m venv "$MODELES/venv" && "$PY" -m pip -q install -r "$M/requirements.txt" && touch "$MODELES/venv/ok2") & P+=($!); }
+  [ -f "$MODELES/venv/ok3" ] || { (python3 -m venv "$MODELES/venv" && "$PY" -m pip -q install -r "$M/requirements.txt" && touch "$MODELES/venv/ok3") & P+=($!); }
   [ -f "$MODELES/kokoro.ok" ] || { (curl -fsSL --retry 3 $U/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C "$MODELES" && touch "$MODELES/kokoro.ok") & P+=($!); }
   [ -f "$MODELES/supertonic.ok" ] || { (curl -fsSL --retry 3 $U/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C "$MODELES" && touch "$MODELES/supertonic.ok") & P+=($!); }
   [ -f "$MODELES/asr.ok" ] || { (mkdir -p "$MODELES/asr" && curl -fsSL --retry 3 $U/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C "$MODELES/asr" && touch "$MODELES/asr.ok") & P+=($!); }

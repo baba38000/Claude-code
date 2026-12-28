@@ -1,6 +1,6 @@
 # Avant de signer : studio vidéo
 
-Produit un Reel vertical (1080 × 1920, 25 i/s) à partir d'un fichier d'épisode : voix française, maquettes 3D, sous-titres, musique et couverture. Tout est généré sur place, sans compte ni clé.
+Produit un Reel vertical (1080 × 1920, 25 i/s) à partir d'un fichier d'épisode : voix française, maquettes 3D, sous-titres, musique et couverture. Tout est généré sur place, sans compte ni clé (la voix se télécharge depuis Hugging Face).
 
 ```bash
 ./produire.sh installer                                  # une fois par machine
@@ -69,4 +69,4 @@ Changer de plan toutes les 3 secondes au plus : deux plans pour une phrase de pl
 - **Rythme :** un plan toutes les 3 s au plus, deux relances, 65 s maximum.
 - **Exactitude :** aucun doute restant.
 
-Voix : Supertonic 3, numéro choisi dans `moteur/voix.txt` (0 à 9, ou `kokoro` pour l'ancienne voix) ; ne pas en changer d'un épisode à l'autre. Musique et effets : synthétisés par `moteur/music.py`.
+Voix : « estelle », Pocket TTS de Kyutai (CC BY 4.0, mention à garder dans la légende ou la bio), fixée dans `moteur/voix.txt` ; ne pas en changer d'un épisode à l'autre. Chaque phrase est refaite jusqu'à 5 fois si elle est mal comprise ; reformuler celles marquées `A VERIFIER` quand l'écart n'est pas un simple homophone. Secours si Hugging Face est inaccessible : `"voix": "4"` dans l'épisode, en le signalant dans le message d'envoi. Musique et effets : synthétisés par `moteur/music.py`.

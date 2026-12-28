@@ -13,7 +13,7 @@
   {"dit":"Elle se tourne vers lui, et elle le dit tout haut.","pause":0.2,"plans":[{"set":"kitchen","cam":"c","o":{"turn":1}}]},
   {"dit":"N'importe qui l'aurait fait.","pause":0.4,"plans":[{"set":"kitchen","cam":"k","o":{"say":"« … »"}}]},
   {"dit":"Le vendeur sourit.","pause":0.4,"plans":[{"set":"kitchen","cam":"s","o":{"lean":1}}]},
-  {"dit":"Et il se tait.","pause":0.8,"plans":[{"set":"kitchen","cam":"s","o":{},"hush":1}]},
+  {"dit":"Et il ne dit rien.","pause":0.8,"plans":[{"set":"kitchen","cam":"s","o":{},"hush":1}]},
   {"dit":"Le lendemain, ils proposent 295 000.","pause":0.2,"plans":[{"set":"offer","cam":"w","o":{"price":"295 000 €"}}]},
   {"dit":"C'est exactement ce que le vendeur comptait accepter.","pause":0.15,"plans":[{"set":"offer","cam":"s","o":{"price":"295 000 €","solo":1}}]},
   {"dit":"Il déménage dans deux mois.","pause":0.3,"plans":[{"set":"calendar","cam":"w","o":{"from":["DÉPART","J-61"],"to":["DÉPART","J-60"],"s":300}}]},
