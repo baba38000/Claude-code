@@ -36,6 +36,7 @@ asr=so.OfflineRecognizer.from_whisper(encoder=w+'encoder.int8.onnx',decoder=w+'d
 SR=24000;out=[];T=0;L=[]
 from num2words import num2words
 def lettres(s): # nombres, %, € en toutes lettres
+    s=re.sub(r'\b1er\b','premier',s)
     s=re.sub(r'(?<=\d)[ \u00a0\u202f](?=\d{3}\b)','',s)
     s=re.sub(r'(\d+),(\d+)',lambda m:num2words(int(m[1]),lang='fr')+' virgule '+('zéro '*(len(m[2])-len(m[2].lstrip('0'))) if m[2].strip('0') else '')+num2words(int(m[2]),lang='fr'),s)
     s=re.sub(r'\d+',lambda m:num2words(int(m[0]),lang='fr'),s)

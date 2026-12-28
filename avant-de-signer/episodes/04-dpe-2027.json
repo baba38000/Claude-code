@@ -16,11 +16,11 @@
   {"dit":"L'appartement consomme exactement autant qu'avant.","pause":0.2,"plans":[{"set":"heater","cam":"w","o":{}}]},
   {"dit":"Mêmes radiateurs. Mêmes fenêtres.","pause":0.2,"plans":[{"set":"heater","cam":"c","o":{"day":1}}]},
   {"dit":"Donc rien ne change.","pause":0.35,"plans":[{"set":"building","cam":"w","o":{}}]},
-  {"dit":"Sauf le calcul.","pause":0.5,"plans":[{"set":"coef","cam":"l","o":{"a":"× ?"}}]},
+  {"dit":"Sauf une chose : le calcul.","pause":0.5,"plans":[{"set":"coef","cam":"l","o":{"a":"× ?"}}]},
   {"dit":"Dans le diagnostic, l'électricité est multipliée par un coefficient.","pause":0.2,"plans":[{"set":"heater","cam":"c","o":{}},{"set":"coef","cam":"w","o":{"a":"× 1,9"}}]},
   {"dit":"Il était à un virgule neuf.","pause":0.2,"plans":[{"set":"coef","cam":"l","o":{"a":"× 1,9"}}]},
   {"dit":"Depuis le premier janvier 2027, il est à un virgule sept.","pause":0.3,"plans":[{"set":"calendar","cam":"w","o":{"from":["JANVIER","2026"],"to":["JANVIER","2027"],"s":300,"at":0.05}},{"set":"coef","cam":"w","o":{"a":"× 1,9","b":"× 1,7"}}]},
-  {"dit":"Et leur F devient un E.","pause":0.5,"plans":[{"set":"scale","cam":"c","o":{"from":"F","to":"E"}}]},
+  {"dit":"Et l'étiquette passe de F à E.","pause":0.5,"plans":[{"set":"scale","cam":"c","o":{"from":"F","to":"E"}}]},
   {"dit":"Avant de baisser ton prix pour une étiquette, regarde la date du diagnostic. Et vérifie-la sur le site de l'Ademe.","pause":0.6,"plans":[{"set":"scale","cam":"w","o":{"from":"F"},"rule":1},{"set":"docs","cam":"w","o":{"n":4,"title":"DIAGNOSTIC (DPE)","pg":"date de réalisation"},"rule":1},{"set":"scale","cam":"w","o":{"from":"E"},"rule":1}]},
   {"dit":"Au prochain épisode, une maison se vend en un jour.","pause":0.15,"plans":[{"set":"house","cam":"w","o":{}}]},
   {"dit":"Et c'est une très mauvaise nouvelle.","pause":0.6,"plans":[{"set":"door","cam":"w","o":{}}]}
