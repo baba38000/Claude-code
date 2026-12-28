@@ -16,14 +16,30 @@ def gen(s):
     if miss:print('MISSING',miss,p)
     t=[tok[c] for c in p if c in tok]
     return S.run(None,{names[0]:np.array([[0]+t+[0]],np.int64),names[1]:V[len(t)],names[2]:np.array([sp],np.float32)})[0].squeeze()
+VOIX=str(ep.get('voix') or open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voix.txt')).read().strip())
+if VOIX!='kokoro': # Supertonic 3, voix 0 à 9
+    import glob
+    d=glob.glob(D+'sherpa-onnx-supertonic-3*/')[0]
+    STONIC=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(*[d+f for f in('duration_predictor.int8.onnx','text_encoder.int8.onnx','vector_estimator.int8.onnx','vocoder.int8.onnx','tts.json','unicode_indexer.bin','voice.bin')]),num_threads=4)))
+    def gen(s):
+        g=so.GenerationConfig();g.sid=int(VOIX);g.speed=sp;g.num_steps=16;g.extra={'lang':'fr'}
+        r=STONIC.generate(s,g);y=np.array(r.samples,np.float32);n=int(len(y)*24000/r.sample_rate)
+        F=np.fft.rfft(y);F=F[:n//2+1] if n<len(y) else F # rééchantillonnage à 24 kHz
+        return (np.fft.irfft(F,n)*n/len(y)).astype(np.float32)
 w=D+'asr/sherpa-onnx-whisper-small/small-'
 asr=so.OfflineRecognizer.from_whisper(encoder=w+'encoder.int8.onnx',decoder=w+'decoder.int8.onnx',tokens=w+'tokens.txt',language='fr',num_threads=4)
 SR=24000;out=[];T=0;L=[]
+from num2words import num2words
+def lettres(s): # nombres, %, € en toutes lettres
+    s=re.sub(r'(?<=\d)[ \u00a0\u202f](?=\d{3}\b)','',s)
+    s=re.sub(r'(\d+),(\d+)',lambda m:num2words(int(m[1]),lang='fr')+' virgule '+('zéro '*(len(m[2])-len(m[2].lstrip('0'))) if m[2].strip('0') else '')+num2words(int(m[2]),lang='fr'),s)
+    s=re.sub(r'\d+',lambda m:num2words(int(m[0]),lang='fr'),s)
+    return s.replace('%','pour cent').replace('€','euros')
 def trim(x):
     i=np.where(np.abs(x)>.004)[0];return x[max(0,i[0]-480):i[-1]+2600]
 for l in ep['lignes']:
     s,p=l['dit'],l.get('pause',.2)
-    x=trim(gen(re.sub(r'(\d) (\d)',r'\1\2',s)))
+    x=trim(gen(lettres(s)))
     st=asr.create_stream();st.accept_waveform(SR,np.concatenate([x,np.zeros(12000,np.float32)]));asr.decode_stream(st)
     L.append(dict(text=s,start=round(T,3),end=round(T+len(x)/SR,3)))
     print(f"{T:5.1f} {len(x)/SR:4.1f} | {s}\n              > {st.result.text.strip()}")

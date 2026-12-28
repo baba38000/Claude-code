@@ -8,8 +8,9 @@ PY="$MODELES/venv/bin/python"
 installer(){
   mkdir -p "$MODELES"; local U=https://github.com/k2-fsa/sherpa-onnx/releases/download P=() p
   [ -d "$M/node_modules/three" ] || { npm install --prefix "$M" --silent --no-package-lock & P+=($!); }
-  [ -f "$MODELES/venv/ok" ] || { (python3 -m venv "$MODELES/venv" && "$PY" -m pip -q install -r "$M/requirements.txt" && touch "$MODELES/venv/ok") & P+=($!); }
+  [ -f "$MODELES/venv/ok2" ] || { (python3 -m venv "$MODELES/venv" && "$PY" -m pip -q install -r "$M/requirements.txt" && touch "$MODELES/venv/ok2") & P+=($!); }
   [ -f "$MODELES/kokoro.ok" ] || { (curl -fsSL --retry 3 $U/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C "$MODELES" && touch "$MODELES/kokoro.ok") & P+=($!); }
+  [ -f "$MODELES/supertonic.ok" ] || { (curl -fsSL --retry 3 $U/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C "$MODELES" && touch "$MODELES/supertonic.ok") & P+=($!); }
   [ -f "$MODELES/asr.ok" ] || { (mkdir -p "$MODELES/asr" && curl -fsSL --retry 3 $U/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C "$MODELES/asr" && touch "$MODELES/asr.ok") & P+=($!); }
   for p in ${P[@]+"${P[@]}"}; do wait "$p"; done; echo "studio prêt"
 }

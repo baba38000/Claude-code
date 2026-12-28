@@ -69,4 +69,4 @@ Changer de plan toutes les 3 secondes au plus : deux plans pour une phrase de pl
 - **Rythme :** un plan toutes les 3 s au plus, deux relances, 65 s maximum.
 - **Exactitude :** aucun doute restant.
 
-Voix : Kokoro (Apache 2.0). Musique et effets : synthétisés par `moteur/music.py`.
+Voix : Supertonic 3, numéro choisi dans `moteur/voix.txt` (0 à 9, ou `kokoro` pour l'ancienne voix) ; ne pas en changer d'un épisode à l'autre. Musique et effets : synthétisés par `moteur/music.py`.
